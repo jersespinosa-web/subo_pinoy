@@ -250,3 +250,17 @@ grid.addEventListener('touchend', (e) => {
 
 // Initial Render
 showRecipes();
+
+function getFilteredRecipes() {
+  const favorites = JSON.parse(localStorage.getItem('suboFavorites')) || [];
+
+  return recipes.filter((r) => {
+    const matchName = r.name.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchCategory =
+      !activeCategory ||
+      (activeCategory === 'favorites'
+        ? favorites.includes(r.id)
+        : r.category === activeCategory);
+    return matchName && matchCategory;
+  });
+}
