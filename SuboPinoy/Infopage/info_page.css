@@ -372,6 +372,139 @@ body {
     padding: 0 20px 14px 20px;
   }
 
+  .card-top-grid,
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= COMMENTS & REVIEWS SECTION ================= */
+.comments-section {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #dedede;
+}
+
+.comments-section h3 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  color: #1a1a1a;
+}
+
+.comment-form {
+  background-color: #e7dfd8;
+  padding: 18px 20px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.comment-form-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.comment-form input,
+.comment-form select,
+.comment-form textarea {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #d4cbc3;
+  background-color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  outline: none;
+}
+
+.comment-form select {
+  color: #d4a007;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.comment-form textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.comment-form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.post-comment-btn {
+  padding: 9px 22px;
+  border: none;
+  border-radius: 999px;
+  background-color: #e02828;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.post-comment-btn:hover {
+  background-color: #c21d1d;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comment-card {
+  background-color: #ffffff;
+  border: 1px solid #e2dcd6;
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.comment-author {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #1a1a1a;
+}
+
+.comment-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #777;
+}
+
+.comment-stars {
+  color: #f4c414;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.comment-body {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+}
+
+@media (max-width: 600px) {
+  .comment-form-top {
+    grid-template-columns: 1fr;
+  }
+}
+
   .welcome-text,
   .brand-title {
     font-size: 32px;
@@ -382,4 +515,3 @@ body {
   .steps-grid {
     grid-template-columns: 1fr;
   }
-}

@@ -127,6 +127,44 @@
           </div>
         </div>
       </div>
+
+      <!-- Bottom Comments & Reviews Section -->
+      <div class="comments-section" id="commentsSection">
+        <h3>Reviews &amp; Comments</h3>
+
+        <!-- Guest Comment Form (No Login Required) -->
+        <form id="commentForm" class="comment-form">
+          <div class="comment-form-top">
+            <input
+              type="text"
+              id="commenterName"
+              placeholder="Your name (optional — defaults to Anonymous)"
+            />
+            <select id="commentRating" aria-label="Star rating">
+              <option value="5">&#9733;&#9733;&#9733;&#9733;&#9733; (5.0)</option>
+              <option value="4">&#9733;&#9733;&#9733;&#9733;&#9734; (4.0)</option>
+              <option value="3">&#9733;&#9733;&#9733;&#9734;&#9734; (3.0)</option>
+              <option value="2">&#9733;&#9733;&#9734;&#9734;&#9734; (2.0)</option>
+              <option value="1">&#9733;&#9734;&#9734;&#9734;&#9734; (1.0)</option>
+            </select>
+          </div>
+
+          <textarea
+            id="commentText"
+            rows="3"
+            placeholder="Share your thoughts or cooking tips for this dish..."
+            required
+          ></textarea>
+
+          <div class="comment-form-actions">
+            <button type="submit" class="post-comment-btn">Post Comment</button>
+          </div>
+        </form>
+
+        <!-- Posted Comments Appear Here -->
+        <div id="commentsList" class="comments-list"></div>
+      </div>
+
     </section>
   </main>
 
