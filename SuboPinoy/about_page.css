@@ -35,6 +35,11 @@ nav a:hover {
   background-color: #334155;
 }
 
+nav a.active {
+  background-color: #f59e0b; /* Accent color */
+  color: #0f172a;
+}
+
 /* Main Content Area */
 main {
   max-width: 800px;
