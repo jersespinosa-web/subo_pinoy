@@ -1,148 +1,169 @@
-const dishes = [
-  {
-    name: "Chicken Adobo",
-    category: "Chicken",
-    difficulty: "Easy",
-    time: "45 minutes",
-    minutes: 45,
-    image: "images/chicken.png",
-    link: "#"
-  },
-  {
-    name: "Pork Adobo",
-    category: "Pork",
-    difficulty: "Easy",
-    time: "1 Hour",
-    minutes: 60,
-    image: "images/pork.png",
-    link: "#"
-  },
-  {
-    name: "Adobong Pusit",
-    category: "Seafood",
-    difficulty: "Medium",
-    time: "40 minutes",
-    minutes: 40,
-    image: "images/pusit.png",
-    link: "#"
-  },
-  {
-    name: "Adobong Kangkong",
-    category: "Vegetable",
-    difficulty: "Easy",
-    time: "15 minutes",
-    minutes: 15,
-    image: "images/kangkong.png",
-    link: "#"
-  },
-  {
-    name: "Adobo Flakes",
-    category: "Chicken",
-    difficulty: "Easy",
-    time: "30 minutes",
-    minutes: 30,
-    image: "images/flakes.png",
-    link: "#"
+// Universal Search Widget for Subo Pinoy (Works across homepage, infopage, aboutpage, ownDish, and ownRecipe)
+document.addEventListener("DOMContentLoaded", () => {
+  // Combine built-in dishes (sharedjava.js) and user-added dishes (localStorage)
+  function getUnifiedDishes() {
+    const builtIn =
+      typeof RECIPES_DATA !== "undefined" ? Object.values(RECIPES_DATA) : [];
+    const custom =
+      JSON.parse(localStorage.getItem("suboCustomDishes")) || [];
+    return [...custom, ...builtIn];
   }
-];
 
-const searchInput = document.getElementById("search-input");
-const clearBtn = document.getElementById("clear-btn");
-const filterPills = document.querySelectorAll(".pill");
-const resultsMeta = document.getElementById("results-meta");
-const resultsCount = document.getElementById("results-count");
-const sortBtn = document.getElementById("sort-btn");
-const resultsList = document.getElementById("results-list");
+  function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
 
-let activeCategory = "All";
-let sortByQuickest = false;
+  function highlightMatch(text, query) {
+    if (!query) return text;
+    const regex = new RegExp(`(${escapeRegExp(query)})`, "gi");
+    return text.replace(regex, `<span class="sp-highlight">$1</span>`);
+  }
 
-function updateSearchResults() {
-  const query = searchInput.value.trim().toLowerCase();
+  // Match #recipeSearch (infopage/aboutpage) OR #searchInput (homepage)
+  let searchInput =
+    document.getElementById("recipeSearch") ||
+    document.getElementById("searchInput");
 
-  resultsList.innerHTML = "";
+  // If on ownDish.html or ownRecipe.html (no search bar in HTML), inject one above .form-card
+  if (!searchInput) {
+    const pageWrapper = document.querySelector(".page-wrapper");
+    const formCard = document.querySelector(".form-card");
+    if (pageWrapper && formCard) {
+      const injectedBar = document.createElement("div");
+      injectedBar.className = "search-bar";
+      injectedBar.style.maxWidth = "560px";
+      injectedBar.style.margin = "0 auto 22px auto";
+      injectedBar.style.display = "flex";
+      injectedBar.style.alignItems = "center";
+      injectedBar.style.gap = "10px";
+      injectedBar.style.backgroundColor = "#efefef";
+      injectedBar.style.borderRadius = "999px";
+      injectedBar.style.padding = "11px 20px";
+      injectedBar.innerHTML = `
+        <span class="search-icon">🔍</span>
+        <input type="text" id="recipeSearch" placeholder="Search for a Pinoy recipe..." autocomplete="off" style="border:none;background:transparent;outline:none;width:100%;font-size:14px;" />
+      `;
+      pageWrapper.insertBefore(injectedBar, formCard);
+      searchInput = document.getElementById("recipeSearch");
+    }
+  }
 
-  let matches = dishes.filter(function (dish) {
-    const matchesText = dish.name.toLowerCase().includes(query);
-    const matchesCategory =
-      activeCategory === "All" ||
-      dish.category.toLowerCase() === activeCategory.toLowerCase() ||
-      dish.difficulty.toLowerCase() === activeCategory.toLowerCase();
+  if (!searchInput) return;
 
-    return matchesText && matchesCategory;
-  });
+  const anchorContainer =
+    searchInput.closest(".search-bar") || searchInput.parentElement;
+  anchorContainer.classList.add("sp-search-anchor");
 
-  if (sortByQuickest) {
-    matches = matches.slice().sort(function (a, b) {
-      return a.minutes - b.minutes;
+  // Prevent duplicate dropdowns if script is loaded twice
+  if (anchorContainer.querySelector(".sp-search-dropdown")) return;
+
+  const dropdown = document.createElement("div");
+  dropdown.className = "sp-search-dropdown";
+  dropdown.setAttribute("role", "listbox");
+  anchorContainer.appendChild(dropdown);
+
+  let activeFilter = "all";
+  const categories = ["all", "chicken", "pork", "beef", "soup", "appetizer"];
+
+  function renderDropdown() {
+    const query = searchInput.value.trim().toLowerCase();
+    const allDishes = getUnifiedDishes();
+
+    const matches = allDishes.filter((dish) => {
+      const nameMatch = dish.name.toLowerCase().includes(query);
+      const ingredientMatch =
+        Array.isArray(dish.ingredients) &&
+        dish.ingredients.some((ing) => ing.toLowerCase().includes(query));
+      const matchesText = query === "" || nameMatch || ingredientMatch;
+
+      const matchesCategory =
+        activeFilter === "all" ||
+        (dish.category && dish.category.toLowerCase() === activeFilter);
+
+      return matchesText && matchesCategory;
     });
-  }
 
-  resultsMeta.style.display = "flex";
-  if (query !== "") {
-    resultsCount.textContent = `${matches.length} results for "${searchInput.value.trim()}"`;
-  } else if (activeCategory === "All") {
-    resultsCount.textContent = `${matches.length} results`;
-  } else {
-    resultsCount.textContent = `${matches.length} results in ${activeCategory}`;
-  }
+    const chipsHtml = categories
+      .map(
+        (cat) =>
+          `<button type="button" class="sp-filter-chip ${
+            activeFilter === cat ? "active" : ""
+          }" data-cat="${cat}">${cat.toUpperCase()}</button>`
+      )
+      .join("");
 
-  matches.forEach(function (dish) {
-    const card = document.createElement("li");
-    card.className = "recipe-card";
+    let listHtml = "";
+    if (matches.length === 0) {
+      listHtml = `<li class="sp-empty-msg">No matching Pinoy recipes found.</li>`;
+    } else {
+      listHtml = matches
+        .map((dish) => {
+          const href = `infopage.html?id=${encodeURIComponent(dish.id)}`;
+          return `
+            <li>
+              <a href="${href}" class="sp-result-item">
+                <img src="${dish.image}" alt="${dish.name}" class="sp-result-thumb" />
+                <div class="sp-result-info">
+                  <div class="sp-result-title">${highlightMatch(dish.name, searchInput.value.trim())}</div>
+                  <div class="sp-result-badges">
+                    <span class="sp-badge-cat">${dish.category || "Filipino"}</span>
+                    <span class="sp-badge-diff">🍲 ${dish.difficulty || "Easy"}</span>
+                    <span class="sp-badge-time">🕓 ${dish.time || "45 mins"}</span>
+                  </div>
+                </div>
+                <span class="sp-go-circle">→</span>
+              </a>
+            </li>
+          `;
+        })
+        .join("");
+    }
 
-    const highlightedName = highlightMatch(dish.name, query);
-
-    card.innerHTML = `
-      <img src="${dish.image}" alt="${dish.name}" class="recipe-thumb" />
-      <div class="recipe-info">
-        <h3 class="recipe-title">${highlightedName}</h3>
-        <div class="recipe-tags">
-          <span class="tag-category">${dish.category}</span>
-          <span class="tag-difficulty">${dish.difficulty}</span>
-        </div>
-        <p class="recipe-time">${dish.time}</p>
+    dropdown.innerHTML = `
+      <div class="sp-dropdown-header">
+        <div class="sp-filter-row">${chipsHtml}</div>
+        <span class="sp-count-label">${matches.length} ${
+      matches.length === 1 ? "dish" : "dishes"
+    }</span>
       </div>
-      <a href="${dish.link}" class="arrow-btn" aria-label="View ${dish.name}">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M1 7H13M13 7L7.5 1.5M13 7L7.5 12.5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
+      <ul class="sp-results-stack">${listHtml}</ul>
     `;
 
-    resultsList.appendChild(card);
-  });
-}
-
-function highlightMatch(text, query) {
-  if (!query) return text;
-  const regex = new RegExp(`(${query})`, "gi");
-  return text.replace(regex, `<span class="highlight">$1</span>`);
-}
-
-searchInput.addEventListener("input", updateSearchResults);
-
-clearBtn.addEventListener("click", function () {
-  searchInput.value = "";
-  updateSearchResults();
-  searchInput.focus();
-});
-
-sortBtn.addEventListener("click", function () {
-  sortByQuickest = !sortByQuickest;
-  sortBtn.textContent = sortByQuickest ? "Quickest ↑" : "Best Match ↓";
-  updateSearchResults();
-});
-
-filterPills.forEach(function (pill) {
-  pill.addEventListener("click", function () {
-    filterPills.forEach(function (p) {
-      p.classList.remove("active");
+    dropdown.querySelectorAll(".sp-filter-chip").forEach((chip) => {
+      chip.addEventListener("click", (e) => {
+        e.stopPropagation();
+        activeFilter = chip.dataset.cat;
+        renderDropdown();
+        searchInput.focus();
+      });
     });
-    pill.classList.add("active");
-    activeCategory = pill.dataset.filter;
-    updateSearchResults();
+  }
+
+  searchInput.addEventListener("focus", () => {
+    renderDropdown();
+    dropdown.classList.add("open");
+  });
+
+  searchInput.addEventListener("input", () => {
+    renderDropdown();
+    dropdown.classList.add("open");
+  });
+
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const firstResult = dropdown.querySelector(".sp-result-item");
+      if (firstResult) {
+        e.preventDefault();
+        window.location.href = firstResult.getAttribute("href");
+      }
+    } else if (e.key === "Escape") {
+      dropdown.classList.remove("open");
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!anchorContainer.contains(e.target)) {
+      dropdown.classList.remove("open");
+    }
   });
 });
-
-updateSearchResults();
