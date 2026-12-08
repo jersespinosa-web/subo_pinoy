@@ -464,3 +464,15 @@ body {
     padding-top: 12px;
   }
 }
+
+/* ================= ABOUT US ADDITIONS ================= */
+.about-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.about-credit {
+  margin-top: 16px;
+  text-align: center;
+}
