@@ -11,9 +11,10 @@ document.addEventListener('DOMContentLoaded', () => {
     RECIPES_DATA['chicken-adobo'];
 
   // Point "+ Add own recipe" to attach variations specifically to THIS dish
-  addOwnRecipeLink.href = `ownRecipe.html?dish=${encodeURIComponent(baseDish.id)}`;
+  const addOwnRecipeLink =
+    document.getElementById('addOwnRecipeLink') || document.querySelector('.add-recipe-btn');
   if (addOwnRecipeLink) {
-    addOwnRecipeLink.href = `addRecipe/ownRecipe.html?dish=${encodeURIComponent(baseDish.id)}`;
+    addOwnRecipeLink.href = `ownRecipe.html?dish=${encodeURIComponent(baseDish.id)}`;
   }
 
   // ================= 2. FAVORITES (LOCALSTORAGE) =================
@@ -151,36 +152,58 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // ================= 4. GUEST COMMENTS & REVIEWS =================
+  // ================= 4. GUEST COMMENTS & DYNAMIC RATINGS =================
   const commentForm = document.getElementById('commentForm');
   const commentsList = document.getElementById('commentsList');
   const addReviewBtn = document.getElementById('addReviewBtn');
   const commenterNameInput = document.getElementById('commenterName');
 
+  const starsEl = document.querySelector('.reviews-box .stars');
+  const ratingSummaryEl = document.querySelector('.reviews-box .rating-row span:first-child');
+
   if (commentForm && commentsList) {
     const storageKey = `suboComments_${baseDish.id}`;
 
-    const defaultComments = [
-      {
-        author: 'Maria S.',
-        rating: 5,
-        date: '2 days ago',
-        text: 'Followed this recipe for family lunch and everyone asked for seconds!'
-      }
-    ];
-
     const getComments = () => {
       const saved = localStorage.getItem(storageKey);
-      return saved ? JSON.parse(saved) : defaultComments;
+      return saved ? JSON.parse(saved) : [];
     };
 
     const saveComments = (list) => {
       localStorage.setItem(storageKey, JSON.stringify(list));
     };
 
+    function updateRatingSummary(comments) {
+      if (!starsEl || !ratingSummaryEl) return;
+
+      if (comments.length === 0) {
+        starsEl.setAttribute('aria-label', 'No ratings yet');
+        starsEl.innerHTML = '&#9734;&#9734;&#9734;&#9734;&#9734;';
+        ratingSummaryEl.innerHTML = '<span class="review-count">No reviews yet</span>';
+        return;
+      }
+
+      const totalStars = comments.reduce((sum, c) => sum + Number(c.rating || 0), 0);
+      const avgRating = totalStars / comments.length;
+      const roundedStars = Math.round(avgRating);
+
+      starsEl.setAttribute('aria-label', `${avgRating.toFixed(1)} out of 5 stars`);
+      starsEl.innerHTML =
+        '&#9733;'.repeat(roundedStars) + '&#9734;'.repeat(5 - roundedStars);
+
+      ratingSummaryEl.innerHTML = `<strong>${avgRating.toFixed(1)}</strong> <span class="review-count">(${comments.length})</span>`;
+    }
+
     function renderComments() {
       const comments = getComments();
+      updateRatingSummary(comments);
       commentsList.innerHTML = '';
+
+      if (comments.length === 0) {
+        commentsList.innerHTML =
+          '<p style="color:#666; font-size:14px;">No reviews yet. Be the first to rate and review this dish!</p>';
+        return;
+      }
 
       comments.forEach((c) => {
         const stars = '&#9733;'.repeat(c.rating) + '&#9734;'.repeat(5 - c.rating);

@@ -43,8 +43,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     filtered.forEach((dish) => {
       const isFav = favorites.includes(dish.id);
+      const dishUrl = `infopage.html?id=${encodeURIComponent(dish.id)}`;
+
       const card = document.createElement('article');
       card.className = 'recipe-card';
+      card.style.cursor = 'pointer';
 
       card.innerHTML = `
         <div class="card-img-wrap">
@@ -57,13 +60,19 @@ document.addEventListener('DOMContentLoaded', () => {
             <span><i class="fa-solid fa-fire-burner" style="color:#e02828;"></i> ${dish.difficulty}</span>
             <span><i class="fa-regular fa-clock" style="color:#e02828;"></i> ${dish.time}</span>
           </div>
-          <a href="../Infopage/info_page.html?id=${encodeURIComponent(dish.id)}" class="card-go-btn" title="View ${dish.name}">
+          <a href="${dishUrl}" class="card-go-btn" title="View ${dish.name}">
             <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
       `;
 
       card.querySelector('.card-title').textContent = dish.name;
+
+      // Allow clicking anywhere on the card to open infopage.html
+      card.addEventListener('click', () => {
+        window.location.href = dishUrl;
+      });
+
       recipeGrid.appendChild(card);
     });
   }

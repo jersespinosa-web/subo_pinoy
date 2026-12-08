@@ -12,8 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (isNewDish) {
     if (heading) heading.textContent = 'Add a New Pinoy Dish';
     if (subtitle) subtitle.textContent = 'Publish a new Filipino dish to the Subo Pinoy home page.';
-    if (backBtn) backBtn.href = '../../Homepage/home_page.html';
-    if (cancelBtn) cancelBtn.href = '../../Homepage/home_page.html';
+    if (backBtn) backBtn.href = 'homepage.html';
+    if (cancelBtn) cancelBtn.href = 'homepage.html';
   } else {
     const returnUrl = `../info_page.html?id=${encodeURIComponent(parentDishId)}`;
     if (heading) heading.textContent = 'Add Your Recipe Version';
@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem('suboCustomDishes', JSON.stringify(savedDishes));
 
       alert(`"${name}" has been added to Subo Pinoy!`);
-      window.location.href = `../info_page.html?id=${encodeURIComponent(newDishId)}`;
+      window.location.href = `infopage.html?id=${encodeURIComponent(newDishId)}`;
     } else {
       const newVersionId = `ver-${Date.now()}`;
       const newVersion = {
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem('suboCustomVersions', JSON.stringify(savedVersions));
 
       alert(`Your "${name}" recipe version has been added!`);
-      window.location.href = `../info_page.html?id=${encodeURIComponent(parentDishId)}&version=${encodeURIComponent(newVersionId)}`;
+      window.location.href = `infopage.html?id=${encodeURIComponent(parentDishId)}&version=${encodeURIComponent(newVersionId)}`;
     }
   });
 });
