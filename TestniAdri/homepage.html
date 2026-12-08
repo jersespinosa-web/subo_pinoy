@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subo Pinoy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Modak&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="homepage.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+    <header class="header-banner">
+      <div class="banner-crop">
+        <img
+          src="https://res.cloudinary.com/jerrick/image/upload/d_642250b563292b35f27461a7.png,f_jpg,fl_progressive,q_auto,w_1024/64805aa4ab39d1001d4bb832.jpg"
+          alt="Filipino dishes"
+          class="banner-img"
+        />
+      </div>
+
+      <p class="welcome-text">Welcome to</p>
+      <h1 class="brand-title">
+        <span class="subo">SUBO</span> <span class="pinoy">PINOY</span>
+      </h1>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search for a Pinoy recipe..."
+          autocomplete="off"
+        />
+      </div>
+    </div>
+
+    <!-- Favorites Filter & Add New Dish Button -->
+    <div class="category-bar">
+  <button type="button" class="category-btn" data-category="favorites">❤️ Favorites</button>
+  <a href="ownDish.html" class="category-btn">+ Add Dish</a>
+</div>
+
+    <!-- Recipe Card Grid -->
+    <div id="recipeGrid" class="recipe-grid"></div>
+  </div>
+
+  <script src="sharedjava.js"></script>
+  <script src="homepage.js"></script>
+</body>
+</html>

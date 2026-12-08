@@ -1,0 +1,218 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #271b13;
+  font-family: 'Roboto', sans-serif;
+  color: #1a1a1a;
+  padding-bottom: 50px;
+}
+
+/* ================= HEADER BANNER ================= */
+.header-banner {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  border-bottom: 4px solid #3a291e;
+}
+
+.banner-crop,
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.welcome-text {
+  position: absolute;
+  top: 16px;
+  left: 32px;
+  font-family: 'Modak', cursive;
+  font-size: 44px;
+  color: #e62b2b;
+  -webkit-text-stroke: 2px #f6d54a;
+  text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.45);
+}
+
+.brand-title {
+  position: absolute;
+  bottom: 10px;
+  right: 32px;
+  font-family: 'Modak', cursive;
+  font-size: 58px;
+  line-height: 0.95;
+  text-shadow: 3px 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.brand-title .subo {
+  color: #e62b2b;
+  -webkit-text-stroke: 2.5px #f6d54a;
+}
+
+.brand-title .pinoy {
+  color: #1e62d0;
+  -webkit-text-stroke: 2.5px #f6d54a;
+}
+
+/* ================= FORM CARD ================= */
+.page-wrapper {
+  max-width: 980px;
+  margin: 30px auto 0 auto;
+  padding: 0 20px;
+}
+
+.form-card {
+  background-color: #f4f1ee;
+  border-radius: 26px;
+  padding: 30px 34px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.form-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid #dfd7cf;
+}
+
+.back-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+}
+
+.form-header h2 {
+  font-size: 26px;
+  font-weight: 900;
+  color: #1a1a1a;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #555;
+  margin-top: 2px;
+}
+
+/* ================= TWO-COLUMN GRID ================= */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 24px;
+}
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.two-col > div {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #2b2b2b;
+  margin-bottom: 6px;
+  margin-top: 12px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #d4cbc3;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1a1a1a;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #e02828;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* ================= ACTION BUTTONS ================= */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1.5px solid #dfd7cf;
+}
+
+.cancel-btn {
+  padding: 11px 22px;
+  border-radius: 999px;
+  background-color: #e4ddd6;
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.cancel-btn:hover {
+  background-color: #d6cdc4;
+}
+
+.submit-btn {
+  padding: 11px 26px;
+  border: none;
+  border-radius: 999px;
+  background-color: #e02828;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(224, 40, 40, 0.3);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.submit-btn:hover {
+  background-color: #c21d1d;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 780px) {
+  .form-grid,
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}

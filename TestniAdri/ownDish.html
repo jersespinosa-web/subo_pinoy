@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subo Pinoy - Add New Dish</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Modak&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="ownDish.css" />
+</head>
+<body>
+
+  <!-- Top Header Banner -->
+  <header class="header-banner">
+    <div class="banner-crop">
+      <img
+        src="https://res.cloudinary.com/jerrick/image/upload/d_642250b563292b35f27461a7.png,f_jpg,fl_progressive,q_auto,w_1024/64805aa4ab39d1001d4bb832.jpg"
+        alt="Filipino dishes"
+        class="banner-img"
+      />
+    </div>
+    <div class="banner-overlay-text">
+      <p class="welcome-text">Welcome to</p>
+      <h1 class="brand-title">
+        <span class="subo">SUBO</span> <span class="pinoy">PINOY</span>
+      </h1>
+    </div>
+  </header>
+
+  <!-- Main Form Container -->
+  <main class="page-wrapper">
+    <section class="form-card">
+      <div class="form-header">
+        <a href="homepage.html" class="back-btn" title="Back to Home">&#8592;</a>
+        <div>
+          <h2>Add a New Pinoy Dish</h2>
+          <p class="subtitle">Publish a brand-new Filipino dish to the Subo Pinoy home page.</p>
+        </div>
+      </div>
+
+      <form id="newDishForm" class="recipe-form">
+        <div class="form-grid">
+          <!-- Left Column -->
+          <div class="form-column">
+            <label for="dishName">Dish Name</label>
+            <input type="text" id="dishName" placeholder="e.g. Bicol Express" required />
+
+            <div class="two-col">
+              <div>
+                <label for="difficulty">Difficulty</label>
+                <select id="difficulty" required>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="cookTime">Cooking Time</label>
+                <input type="text" id="cookTime" placeholder="e.g. 45 mins" required />
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div>
+                <label for="category">Category</label>
+                <select id="category" required>
+                  <option value="chicken">Chicken</option>
+                  <option value="pork">Pork</option>
+                  <option value="beef">Beef</option>
+                  <option value="soup">Soup</option>
+                  <option value="appetizer">Appetizer / Dessert</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="authorName">Your Name (Optional)</label>
+                <input type="text" id="authorName" placeholder="e.g. Kusinero Juan" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="form-column">
+            <label for="ingredients">Ingredients (one per line)</label>
+            <textarea
+              id="ingredients"
+              rows="5"
+              placeholder="500 g pork belly, sliced into strips&#10;2 cups coconut milk (gata)&#10;1 cup coconut cream (kakang gata)&#10;5 pcs Thai chili (siling labuyo), chopped&#10;2 tbsp shrimp paste (bagoong alamang)"
+              required
+            ></textarea>
+
+            <label for="instructions">Cooking Steps (one step per line)</label>
+            <textarea
+              id="instructions"
+              rows="6"
+              placeholder="Sauté garlic, onion, and ginger in a pan until fragrant.&#10;Add pork strips and cook until lightly browned.&#10;Pour in coconut milk and shrimp paste, then simmer until pork is tender.&#10;Add coconut cream and chilies, simmering until the sauce thickens."
+              required
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a href="homepage.html" class="cancel-btn">Cancel</a>
+          <button type="submit" class="submit-btn">Publish Dish</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="ownDish.js"></script>
+</body>
+</html>

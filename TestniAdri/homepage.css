@@ -1,0 +1,270 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #271b13;
+  font-family: 'Poppins', sans-serif;
+  color: #1a1a1a;
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: 100%;
+  padding-bottom: 50px;
+}
+
+/* ================= HEADER BANNER ================= */
+.header-banner {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-bottom: 4px solid #3a291e;
+}
+
+.banner-crop {
+  width: 100%;
+  height: 100%;
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.92);
+}
+
+.welcome-text {
+  position: absolute;
+  top: 18px;
+  left: 34px;
+  font-family: 'Modak', cursive;
+  font-size: 46px;
+  color: #e62b2b;
+  -webkit-text-stroke: 2px #f6d54a;
+  text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.45);
+  line-height: 1;
+}
+
+.brand-title {
+  position: absolute;
+  bottom: 12px;
+  right: 34px;
+  font-family: 'Modak', cursive;
+  font-size: 62px;
+  line-height: 0.95;
+  letter-spacing: 1px;
+  text-shadow: 3px 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.brand-title .subo {
+  color: #e62b2b;
+  -webkit-text-stroke: 2.5px #f6d54a;
+}
+
+.brand-title .pinoy {
+  color: #1e62d0;
+  -webkit-text-stroke: 2.5px #f6d54a;
+}
+
+/* ================= SEARCH BAR ================= */
+.search-container {
+  max-width: 620px;
+  margin: 26px auto 14px auto;
+  padding: 0 20px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #efefef;
+  border-radius: 999px;
+  padding: 13px 22px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.search-icon {
+  color: #6b6b6b;
+  font-size: 16px;
+}
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  color: #222;
+}
+
+.search-bar input::placeholder {
+  color: #777;
+  font-style: italic;
+}
+
+/* ================= FAVORITES & ADD DISH BAR ================= */
+.category-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px auto 26px auto;
+  padding: 0 20px;
+}
+
+.category-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  background-color: #f3f3f3;
+  color: #1a1a1a;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.category-btn:hover {
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.category-btn.active {
+  background-color: #e02828;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(224, 40, 40, 0.35);
+}
+
+/* ================= RECIPE GRID & CARDS ================= */
+.recipe-grid {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.recipe-card {
+  background-color: #f5f5f5;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease;
+}
+
+.recipe-card:hover {
+  transform: translateY(-4px);
+}
+
+.card-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-fav-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #e02828;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 8px;
+}
+
+.card-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12.5px;
+  color: #555;
+}
+
+.card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-go-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #e02828;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.card-go-btn:hover {
+  background-color: #c21d1d;
+  transform: scale(1.06);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #e6dcd4;
+  font-size: 15px;
+  padding: 40px 20px;
+}
+
+@media (max-width: 640px) {
+  .welcome-text {
+    font-size: 32px;
+    left: 18px;
+  }
+
+  .brand-title {
+    font-size: 42px;
+    right: 18px;
+  }
+}
