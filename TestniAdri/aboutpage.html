@@ -1,1 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subo Pinoy - Recipe Info</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Modak&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="infopage.css" />
+  <link rel="stylesheet" href="search_page.css" />
+</head>
+<body>
+
+  <!-- Top Header Banner -->
+  <header class="header-banner">
+    <div class="banner-crop">
+      <img
+        src="https://res.cloudinary.com/jerrick/image/upload/d_642250b563292b35f27461a7.png,f_jpg,fl_progressive,q_auto,w_1024/64805aa4ab39d1001d4bb832.jpg"
+        alt="Filipino dishes"
+        class="banner-img"
+      />
+    </div>
+
+    <div class="banner-overlay-text">
+      <p class="welcome-text">Welcome to</p>
+      <h1 class="brand-title">
+        <span class="subo">SUBO</span> <span class="pinoy">PINOY</span>
+      </h1>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="page-wrapper">
+    <div class="search-bar">
+      <span class="search-icon">&#128269;</span>
+      <input
+        type="text"
+        id="recipeSearch"
+        placeholder="Search for a Pinoy recipe..."
+      />
+    </div>
+
+    <!-- Reusable Recipe Card -->
+    <section class="recipe-card">
+      <div class="card-top-grid">
+        <div class="photo-column">
+          <a href="homepage.html" class="back-btn" title="Back to recipes">&#8592;</a>
+          <img
+            src="https://panlasangpinoy.com/wp-content/uploads/2018/11/Filipino-Chicken-Adobo-Recipe.jpg"
+            alt="Dish Photo"
+            class="dish-photo"
+          />
+        </div>
+
+        <div class="info-column">
+          <div class="title-row">
+            <h2 class="dish-title">Chicken Adobo</h2>
+            <button type="button" class="heart-btn" id="favBtn" aria-label="Favorite recipe">&#9825;</button>
+          </div>
+
+          <!-- Meta Badges, Reviews & Scrollable Recipe Versions -->
+          <div class="meta-reviews-grid">
+            <div class="meta-list">
+              <p class="meta-item"><span class="meta-icon">&#127858;</span> Easy</p>
+              <p class="meta-item"><span class="meta-icon">&#128339;</span> 45 mins</p>
+              <a href="ownRecipe.html?dish=chicken-adobo" class="add-recipe-btn" id="addOwnRecipeLink">
+              <span class="plus-circle">+</span> Add own recipe
+              </a>
+            </div>
+
+            <div class="reviews-box">
+              <p class="reviews-label">Reviews</p>
+              <div class="stars" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <div class="rating-row">
+                <span><strong>5.0</strong> <span class="review-count">(201)</span></span>
+                <button type="button" class="add-review-link" id="addReviewBtn">Add own review</button>
+              </div>
+            </div>
+
+            <!-- Scrollable Community Recipe Variations -->
+            <div class="community-versions">
+              <p class="versions-label">Recipe Versions</p>
+              <div id="versionChoicesList" class="version-choices-scroll"></div>
+            </div>
+          </div>
+
+          <!-- Ingredients Box -->
+          <div class="ingredients-panel">
+            <h3>Ingredients</h3>
+            <ul class="ingredients-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Full-Width Procedure Section -->
+      <div class="recipe-steps-section">
+        <h3>Recipe</h3>
+        <div class="steps-grid"></div>
+      </div>
+
+     <div class="reviews-box">
+              <p class="reviews-label">Reviews</p>
+              <div class="stars" aria-label="No ratings yet">
+                &#9734;&#9734;&#9734;&#9734;&#9734;
+              </div>
+              <div class="rating-row">
+                <span><span class="review-count">No reviews yet</span></span>
+                <button type="button" class="add-review-link" id="addReviewBtn">Add own review</button>
+              </div>
+            </div>
+    </section>
+  </main>
+
+  <script src="sharedjava.js"></script>
+  <script src="infopage.js"></script>
+</body>
+</html>
