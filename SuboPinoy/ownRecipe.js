@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const category = document.getElementById('category').value;
     const author = document.getElementById('authorName').value.trim() || 'Community Chef';
     const defaultImage =
-      'https://res.cloudinary.com/jerrick/image/upload/d_642250b563292b35f27461a7.png,f_jpg,fl_progressive,q_auto,w_1024/64805aa4ab39d1001d4bb832.jpg';
+      'logo.png';
 
     const ingredients = document
       .getElementById('ingredients')
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
       window.location.href = `infopage.html?id=${encodeURIComponent(parentDishId)}&version=${encodeURIComponent(newVersionId)}`;
     }
 // =========================================================================
-// ADDED BY DAVID: Fix Back/Cancel URL (infopage.html), Strip Pasted Bullets,
+// Fixed Back/Cancel URL (infopage.html), Strip Pasted Bullets,
 // and Support Edit Version Mode 
 // =========================================================================
 document.addEventListener('DOMContentLoaded', () => {

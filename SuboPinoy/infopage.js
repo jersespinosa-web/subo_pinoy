@@ -263,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // =========================================================================
-// ADDED BY DAVID: Bullet Cleanup + Full CRUD Controls (Dishes, Versions, Reviews)
+// Bullet Cleanup + Full CRUD Controls (Dishes, Versions, Reviews)
 // =========================================================================
 document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);

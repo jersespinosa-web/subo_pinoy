@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Default Filipino platter photo since Photo URL input was removed
     const defaultImage =
-      'https://res.cloudinary.com/jerrick/image/upload/d_642250b563292b35f27461a7.png,f_jpg,fl_progressive,q_auto,w_1024/64805aa4ab39d1001d4bb832.jpg';
+      'dbloperz/logo.png';
 
     const ingredients = document
       .getElementById('ingredients')
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // =========================================================================
-// ADDED BY DAVID: Optional Auto-Classify + Bullet Cleanup + Edit Dish Mode
+// Optional Auto-Classify + Bullet Cleanup + Edit Dish Mode
 // below existing ownDish.js code without modifying original lines.
 // =========================================================================
 document.addEventListener('DOMContentLoaded', () => {
