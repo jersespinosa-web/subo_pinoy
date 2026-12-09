@@ -10,6 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Modak&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="ownRecipe.css" />
+  <!-- ADDED BY DAVID: Styles for universal search bar and top-right pot navigation -->
+  <link rel="stylesheet" href="search_page.css" />
+  <link rel="stylesheet" href="navigation/navigation.css" />
 </head>
 <body>
 
@@ -34,7 +37,9 @@
   <main class="page-wrapper">
     <section class="form-card">
       <div class="form-header">
-        <a href="../info_page.html" class="back-btn" title="Back">&#8592;</a>
+        <!-- TURNED TO COMMENT BY DAVID: ../info_page.html caused ERR_FILE_NOT_FOUND because the file is infopage.html in the same folder. -->
+        <!-- <a href="../info_page.html" class="back-btn" title="Back">←</a> -->
+        <a href="infopage.html" class="back-btn" title="Back">←</a>
         <div>
           <h2>Share Your Pinoy Recipe</h2>
           <p class="subtitle">Add your family version or favorite Filipino dish to Subo Pinoy.</p>
@@ -89,7 +94,10 @@
             <textarea
               id="ingredients"
               rows="5"
-              placeholder="1 kg chicken thighs&#10;1/2 cup soy sauce&#10;1/3 cup white vinegar&#10;6 cloves garlic, crushed"
+              placeholder="1 kg chicken thighs
+1/2 cup soy sauce
+1/3 cup white vinegar
+6 cloves garlic, crushed"
               required
             ></textarea>
 
@@ -97,14 +105,18 @@
             <textarea
               id="instructions"
               rows="6"
-              placeholder="Marinate the chicken in soy sauce and garlic for 30 minutes.&#10;Sear the chicken in a pot until lightly browned.&#10;Add vinegar and bay leaves, then simmer until tender."
+              placeholder="Marinate the chicken in soy sauce and garlic for 30 minutes.
+Sear the chicken in a pot until lightly browned.
+Add vinegar and bay leaves, then simmer until tender."
               required
             ></textarea>
           </div>
         </div>
 
         <div class="form-actions">
-          <a href="../info_page.html" class="cancel-btn">Cancel</a>
+          <!-- TURNED TO COMMENT BY DAVID: Fixed broken ../info_page.html link to infopage.html -->
+          <!-- <a href="../info_page.html" class="cancel-btn">Cancel</a> -->
+          <a href="infopage.html" class="cancel-btn">Cancel</a>
           <button type="submit" class="submit-btn">Publish Recipe</button>
         </div>
       </form>
@@ -113,6 +125,7 @@
 
   <script src="ownRecipe.js"></script>
   <script src="sharedjava.js"></script>
-<script src="search_page.js"></script>
+  <script src="search_page.js"></script>
+  <script src="navigation/navigation.js"></script>
 </body>
 </html>

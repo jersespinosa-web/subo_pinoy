@@ -10,6 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Modak&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="ownDish.css" />
+  <!-- ADDED BY DAVID: Styles for universal search bar and top-right pot navigation -->
+  <link rel="stylesheet" href="search_page.css" />
+  <link rel="stylesheet" href="navigation/navigation.css" />
 </head>
 <body>
 
@@ -34,7 +37,7 @@
   <main class="page-wrapper">
     <section class="form-card">
       <div class="form-header">
-        <a href="homepage.html" class="back-btn" title="Back to Home">&#8592;</a>
+        <a href="homepage.html" class="back-btn" title="Back to Home">←</a>
         <div>
           <h2>Add a New Pinoy Dish</h2>
           <p class="subtitle">Publish a brand-new Filipino dish to the Subo Pinoy home page.</p>
@@ -89,7 +92,11 @@
             <textarea
               id="ingredients"
               rows="5"
-              placeholder="500 g pork belly, sliced into strips&#10;2 cups coconut milk (gata)&#10;1 cup coconut cream (kakang gata)&#10;5 pcs Thai chili (siling labuyo), chopped&#10;2 tbsp shrimp paste (bagoong alamang)"
+              placeholder="500 g pork belly, sliced into strips
+2 cups coconut milk (gata)
+1 cup coconut cream (kakang gata)
+5 pcs Thai chili (siling labuyo), chopped
+2 tbsp shrimp paste (bagoong alamang)"
               required
             ></textarea>
 
@@ -97,7 +104,10 @@
             <textarea
               id="instructions"
               rows="6"
-              placeholder="Sauté garlic, onion, and ginger in a pan until fragrant.&#10;Add pork strips and cook until lightly browned.&#10;Pour in coconut milk and shrimp paste, then simmer until pork is tender.&#10;Add coconut cream and chilies, simmering until the sauce thickens."
+              placeholder="Sauté garlic, onion, and ginger in a pan until fragrant.
+Add pork strips and cook until lightly browned.
+Pour in coconut milk and shrimp paste, then simmer until pork is tender.
+Add coconut cream and chilies, simmering until the sauce thickens."
               required
             ></textarea>
           </div>
@@ -111,7 +121,10 @@
     </section>
   </main>
 
-<script src="sharedjava.js"></script>
-<script src="search_page.js"></script>
+  <script src="sharedjava.js"></script>
+  <!-- ADDED BY DAVID: ownDish.js was missing so Publish Dish did not save -->
+  <script src="ownDish.js"></script>
+  <script src="search_page.js"></script>
+  <script src="navigation/navigation.js"></script>
 </body>
 </html>

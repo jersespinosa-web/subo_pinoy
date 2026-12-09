@@ -11,6 +11,7 @@
 
   <link rel="stylesheet" href="infopage.css" />
   <link rel="stylesheet" href="search_page.css" />
+  <link rel="stylesheet" href="navigation/navigation.css" />
 </head>
 <body>
 
@@ -35,7 +36,7 @@
   <!-- Main Content Area -->
   <main class="page-wrapper">
     <div class="search-bar">
-      <span class="search-icon">&#128269;</span>
+      <span class="search-icon">🔍</span>
       <input
         type="text"
         id="recipeSearch"
@@ -47,7 +48,7 @@
     <section class="recipe-card">
       <div class="card-top-grid">
         <div class="photo-column">
-          <a href="homepage.html" class="back-btn" title="Back to recipes">&#8592;</a>
+          <a href="homepage.html" class="back-btn" title="Back to recipes">←</a>
           <img
             src="https://panlasangpinoy.com/wp-content/uploads/2018/11/Filipino-Chicken-Adobo-Recipe.jpg"
             alt="Dish Photo"
@@ -58,26 +59,24 @@
         <div class="info-column">
           <div class="title-row">
             <h2 class="dish-title">Chicken Adobo</h2>
-            <button type="button" class="heart-btn" id="favBtn" aria-label="Favorite recipe">&#9825;</button>
+            <button type="button" class="heart-btn" id="favBtn" aria-label="Favorite recipe">♡</button>
           </div>
 
           <!-- Meta Badges, Reviews & Scrollable Recipe Versions -->
           <div class="meta-reviews-grid">
             <div class="meta-list">
-              <p class="meta-item"><span class="meta-icon">&#127858;</span> Easy</p>
-              <p class="meta-item"><span class="meta-icon">&#128339;</span> 45 mins</p>
+              <p class="meta-item"><span class="meta-icon">🍲</span> Easy</p>
+              <p class="meta-item"><span class="meta-icon">🕓</span> 45 mins</p>
               <a href="ownRecipe.html?dish=chicken-adobo" class="add-recipe-btn" id="addOwnRecipeLink">
-              <span class="plus-circle">+</span> Add own recipe
+                <span class="plus-circle">+</span> Add own recipe
               </a>
             </div>
 
             <div class="reviews-box">
               <p class="reviews-label">Reviews</p>
-              <div class="stars" aria-label="5 out of 5 stars">
-                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
-              </div>
+              <div class="stars" aria-label="No ratings yet">☆☆☆☆☆</div>
               <div class="rating-row">
-                <span><strong>5.0</strong> <span class="review-count">(201)</span></span>
+                <span><span class="review-count">No reviews yet</span></span>
                 <button type="button" class="add-review-link" id="addReviewBtn">Add own review</button>
               </div>
             </div>
@@ -103,21 +102,47 @@
         <div class="steps-grid"></div>
       </div>
 
-     <div class="reviews-box">
-              <p class="reviews-label">Reviews</p>
-              <div class="stars" aria-label="No ratings yet">
-                &#9734;&#9734;&#9734;&#9734;&#9734;
-              </div>
-              <div class="rating-row">
-                <span><span class="review-count">No reviews yet</span></span>
-                <button type="button" class="add-review-link" id="addReviewBtn">Add own review</button>
-              </div>
-            </div>
+      <!-- TURNED TO COMMENT BY DAVID: Duplicate reviews-box below Recipe removed because it replaced #commentsSection and broke Post Review.
+      <div class="reviews-box">
+        <p class="reviews-label">Reviews</p>
+        <div class="stars" aria-label="No ratings yet">
+          ☆☆☆☆☆
+        </div>
+        <div class="rating-row">
+          <span><span class="review-count">No reviews yet</span></span>
+          <button type="button" class="add-review-link" id="addReviewBtn">Add own review</button>
+        </div>
+      </div>
+      -->
+
+      <!-- ADDED BY DAVID: Guest Reviews & Comments Section -->
+      <div class="comments-section" id="commentsSection">
+        <h3>Reviews & Comments</h3>
+        <form id="commentForm" class="comment-form">
+          <div class="comment-form-top">
+            <input type="text" id="commenterName" placeholder="Your name (optional)" />
+            <select id="commentRating" aria-label="Rating">
+              <option value="5">★★★★★ (5/5)</option>
+              <option value="4">★★★★☆ (4/5)</option>
+              <option value="3">★★★☆☆ (3/5)</option>
+              <option value="2">★★☆☆☆ (2/5)</option>
+              <option value="1">★☆☆☆☆ (1/5)</option>
+            </select>
+          </div>
+          <textarea id="commentText" rows="3" placeholder="Share how this recipe turned out..." required></textarea>
+          <div>
+            <button type="submit" class="post-comment-btn">Post Review</button>
+          </div>
+        </form>
+        <div id="commentsList" class="comments-list"></div>
+      </div>
     </section>
   </main>
 
 <script src="sharedjava.js"></script>
 <script src="infopage.js"></script>
 <script src="search_page.js"></script>
+<script src="navigation/navigation.js"></script>
+</body>
 </body>
 </html>
